@@ -1,0 +1,15 @@
+services:
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - BASE_URL=${BASE_URL:-https://www.saucedemo.com}
+      - BROWSER=${BROWSER:-chromium}
+      - HEADLESS=${HEADLESS:-true}
+      - TIMEOUT=${TIMEOUT:-30000}
+      - STANDARD_USER=${STANDARD_USER:-standard_user}
+      - STANDARD_PASSWORD=${STANDARD_PASSWORD:-secret_sauce}
+    volumes:
+      - ./reports:/app/reports
+    working_dir: /app
